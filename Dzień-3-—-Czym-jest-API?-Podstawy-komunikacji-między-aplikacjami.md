@@ -1,4 +1,4 @@
-# Dzień 3 — Czym jest API? Podstawy komunikacji między aplikacjami
+# Dzień 3 - Czym jest API? Podstawy komunikacji między aplikacjami
 
 ## Wprowadzenie
 
