@@ -33,7 +33,7 @@ Problem:
 - Musisz wkleić cały dokument (1000 stron) do promptu
 - To kosztuje setki tysięcy tokenów
 - Model może się "zgubić" w tak dużym kontekście
-```text
+```
 
 **Z RAG:**
 
@@ -45,7 +45,7 @@ Rozwiązanie:
 2. LLM wyszukuje tylko fragmenty o "politykach zwrotów"
 3. Używa tylko relevantnych fragmentów (100 tokenów zamiast 100,000)
 4. Tanie i efektywne
-```text
+```
 
 ---
 
@@ -68,7 +68,7 @@ Rozwiązanie:
 Użytkownik: "Gdzie jest informacja o X?"
 Bibliotekarz: "Muszę przeczytać wszystkie książki (1000 stron) 
               żeby znaleźć odpowiedź" ❌
-```text
+```
 
 **Z RAG:**
 
@@ -77,7 +77,7 @@ Użytkownik: "Gdzie jest informacja o X?"
 Bibliotekarz: "Sprawdzam katalog (wektorowa baza danych)"
 Katalog: "Informacja o X jest w książce Y, strona 45"
 Bibliotekarz: "Czytam tylko stronę 45 i odpowiadam" ✅
-```text
+```
 
 ### Proces RAG (krok po kroku)
 
@@ -91,7 +91,7 @@ Podział na fragmenty (chunks)
 Embeddings (wektoryzacja)
     ↓
 Zapis do wektorowej bazy danych
-```text
+```
 
 **Krok 2: Zapytanie użytkownika**
 
@@ -107,7 +107,7 @@ Pobranie relevantnych fragmentów
 Dodanie do kontekstu LLM
     ↓
 Generowanie odpowiedzi
-```text
+```
 
 ---
 
@@ -149,7 +149,7 @@ Generowanie odpowiedzi
     Pies ●
          │
     Wilk ●
-```text
+```
 
 **W rzeczywistości:** Przestrzeń jest **wielowymiarowa** (384-1536 wymiarów), ale zasada jest taka sama.
 
@@ -338,7 +338,7 @@ Generowanie odpowiedzi
 
 ```text
 Dokumenty: PDF, tekst, markdown, CSV, itp.
-```text
+```
 
 **Krok 2: Podział na fragmenty (Chunking)**
 
@@ -351,7 +351,7 @@ Fragment 1: "Polityki zwrotów: ..."
 Fragment 2: "Procedury reklamacji: ..."
 Fragment 3: "Kontakt z klientem: ..."
 ...
-```text
+```
 
 **Krok 3: Tworzenie embeddings**
 
@@ -359,7 +359,7 @@ Fragment 3: "Kontakt z klientem: ..."
 Fragment 1 → Embedding Model → [0.2, 1.5, -0.3, ...]
 Fragment 2 → Embedding Model → [0.8, -0.1, 1.2, ...]
 Fragment 3 → Embedding Model → [0.5, 0.9, -0.4, ...]
-```text
+```
 
 **Krok 4: Zapis do bazy danych**
 
@@ -368,7 +368,7 @@ Wektorowa baza danych:
 - Fragment 1 + Embedding [0.2, 1.5, -0.3, ...]
 - Fragment 2 + Embedding [0.8, -0.1, 1.2, ...]
 - Fragment 3 + Embedding [0.5, 0.9, -0.4, ...]
-```text
+```
 
 ### Faza 2: Zapytanie (Querying)
 
@@ -376,7 +376,7 @@ Wektorowa baza danych:
 
 ```text
 Użytkownik: "Jakie są polityki zwrotów?"
-```text
+```
 
 **Krok 2: Embedding zapytania**
 
@@ -386,7 +386,7 @@ Użytkownik: "Jakie są polityki zwrotów?"
 Embedding Model
     ↓
 [0.3, 1.4, -0.2, ...] (podobny do Fragment 1!)
-```text
+```
 
 **Krok 3: Wyszukiwanie podobnych wektorów**
 
@@ -395,14 +395,14 @@ Wektorowa baza danych:
 - Fragment 1: [0.2, 1.5, -0.3, ...] ← NAJBLIŻSZY!
 - Fragment 2: [0.8, -0.1, 1.2, ...]
 - Fragment 3: [0.5, 0.9, -0.4, ...]
-```text
+```
 
 **Krok 4: Pobranie relevantnych fragmentów**
 
 ```text
 Znalezione fragmenty:
 - Fragment 1: "Polityki zwrotów: Możesz zwrócić produkt w ciągu 30 dni..."
-```text
+```
 
 **Krok 5: Dodanie do kontekstu LLM**
 
@@ -413,14 +413,14 @@ Kontekst dla LLM:
 Polityki zwrotów: Możesz zwrócić produkt w ciągu 30 dni...
 
 Pytanie: Jakie są polityki zwrotów?"
-```text
+```
 
 **Krok 6: Generowanie odpowiedzi**
 
 ```text
 LLM: "Zgodnie z naszymi politykami, możesz zwrócić produkt 
       w ciągu 30 dni od zakupu..."
-```text
+```
 
 ---
 
@@ -507,7 +507,7 @@ RAG zwraca relevantne fragmenty
 LLM używa fragmentów w kontekście
     ↓
 Generuje odpowiedź
-```text
+```
 
 **Przykład:**
 
@@ -518,7 +518,7 @@ LLM → Function Call: search_vector_db("polityki zwrotów")
 Vector DB → LLM: "Polityki zwrotów: 30 dni, oryginalne opakowanie..."
 LLM → Użytkownik: "Zgodnie z naszymi politykami, możesz zwrócić 
                     produkt w ciągu 30 dni..."
-```text
+```
 
 ---
 
@@ -553,7 +553,7 @@ LLM → Użytkownik: "Zgodnie z naszymi politykami, możesz zwrócić
 Tekst: "To jest zdanie 1. To jest zdanie 2. To jest zdanie 3..."
 Chunk 1: "To jest zdanie 1. To jest zdanie 2." (500 tokenów)
 Chunk 2: "To jest zdanie 3. To jest zdanie 4." (500 tokenów)
-```text
+```
 
 #### 2. Sentence-based chunking
 
@@ -568,7 +568,7 @@ Chunk 2: "To jest zdanie 3. To jest zdanie 4." (500 tokenów)
 Tekst: "To jest zdanie 1. To jest zdanie 2. To jest zdanie 3..."
 Chunk 1: "To jest zdanie 1. To jest zdanie 2." (2 zdania)
 Chunk 2: "To jest zdanie 3. To jest zdanie 4." (2 zdania)
-```text
+```
 
 #### 3. Semantic chunking
 
@@ -583,7 +583,7 @@ Chunk 2: "To jest zdanie 3. To jest zdanie 4." (2 zdania)
 Tekst: "Rozdział 1: Wprowadzenie. Rozdział 2: Metody..."
 Chunk 1: "Rozdział 1: Wprowadzenie" (cały rozdział)
 Chunk 2: "Rozdział 2: Metody" (cały rozdział)
-```text
+```
 
 ### Overlapping chunks
 
@@ -597,7 +597,7 @@ Chunk 2: "Rozdział 2: Metody" (cały rozdział)
 ```text
 Chunk 1: "Zdanie 1. Zdanie 2. Zdanie 3."
 Chunk 2: "Zdanie 3. Zdanie 4. Zdanie 5." (overlap: Zdanie 3)
-```text
+```
 
 ---
 
@@ -653,7 +653,7 @@ Vector search: Znajduje "zwroty", "reklamacje", "gwarancje"
 Keyword search: Znajduje dokładne "polityki zwrotów"
 
 Wynik: Kombinacja obu wyników
-```text
+```
 
 ### Re-ranking
 
@@ -680,7 +680,7 @@ Zapytanie: "polityki zwrotów"
 Metadata filter: data_utworzenia > "2024-01-01"
 
 Wynik: Tylko najnowsze polityki
-```text
+```
 
 ---
 
@@ -846,4 +846,3 @@ W kolejnych dniach będziemy:
 - Wektorowe bazy danych — zacznij od Chroma (łatwe), przejdź na Pinecone (produkcja)
 - Chunking jest ważny — eksperymentuj z różnymi strategiami
 - RAG + Function Calling = **Potężny agent AI**
-
